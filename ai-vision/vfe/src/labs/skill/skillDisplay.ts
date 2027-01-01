@@ -2429,6 +2429,16 @@ export interface SkillFailureSummary {
   allErrors: SkillFailureBucket
 }
 
+/** Shared by the loaded breakdown and its reserved-height placeholder. */
+export const SKILL_FAILURE_LABELS = [
+  "readFailures",
+  "invocationErrors",
+  "allErrors",
+] as const
+export const SKILL_FAILURE_GRID_CLASS = "grid grid-cols-1 gap-2 sm:grid-cols-3"
+export const SKILL_FAILURE_TILE_CLASS =
+  "flex min-w-0 flex-col gap-1 rounded-[12px] border px-4 py-3 text-left text-xs leading-5 text-[var(--color-text-secondary)]"
+
 export function summarizeSkillFailures(
   overview: Partial<SkillOverview> | null | undefined,
   skills: ReadonlyArray<Partial<SkillStat> & { name: string }>

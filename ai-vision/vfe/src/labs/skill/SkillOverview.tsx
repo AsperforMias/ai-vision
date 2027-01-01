@@ -6,6 +6,8 @@ import { errorRateTone, mcpStatusCoverage } from "@/labs/mcp/mcpDisplay"
 import { cn } from "@/lib/utils"
 
 import {
+  SKILL_FAILURE_GRID_CLASS,
+  SKILL_FAILURE_TILE_CLASS,
   skillProvenanceCounts,
   summarizeSkillFailures,
 } from "@/labs/skill/skillDisplay"
@@ -111,7 +113,7 @@ export function SkillOverview({
       <div
         role="group"
         aria-label={t("labs.skill.failures.ariaLabel")}
-        className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+        className={SKILL_FAILURE_GRID_CLASS}
       >
         {filters.map(({ filter, label, count, affectedSkills }) => {
           const active = activeFilter === filter
@@ -123,7 +125,8 @@ export function SkillOverview({
               aria-pressed={active}
               onClick={() => onSelectFilter?.(active ? "all" : filter)}
               className={cn(
-                "flex min-w-0 flex-col gap-1 rounded-[12px] border px-4 py-3 text-left text-xs leading-5 text-[var(--color-text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-labs)] enabled:cursor-pointer enabled:hover:border-[var(--color-labs)]",
+                SKILL_FAILURE_TILE_CLASS,
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-labs)] enabled:cursor-pointer enabled:hover:border-[var(--color-labs)]",
                 active
                   ? "border-[var(--color-border-labs)] bg-[var(--color-bg-labs)]"
                   : "border-[var(--color-border)] bg-[var(--color-bg-page)]"

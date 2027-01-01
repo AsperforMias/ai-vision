@@ -15,7 +15,6 @@ import { SpaceAgentGuard } from "@/components/error/SpaceAgentGuard"
 import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb"
 import { LabsAgentQueryNotice } from "@/components/labs/shared/LabsAgentQueryNotice"
 import {
-  LabsCatalogueOverview,
   LabsCatalogueResults,
   LabsCatalogueHeading,
 } from "@/components/labs/shared/LabsCatalogueLayout"
@@ -33,6 +32,7 @@ import { SkillCard } from "@/labs/skill/SkillCard"
 import { SkillConfigImportDialog } from "@/labs/skill/SkillConfigImportDialog"
 import { SkillDrawer } from "@/labs/skill/SkillDrawer"
 import { SkillOverview } from "@/labs/skill/SkillOverview"
+import { SkillOverviewPlaceholder } from "@/labs/skill/SkillOverviewPlaceholder"
 import {
   deleteSkillConfig,
   getSkillConfig,
@@ -371,20 +371,18 @@ export function SkillPage() {
           ) : null}
         </div>
         <LabsAgentQueryNotice />
-        {canQueryStats ? (
-          <LabsCatalogueOverview columns={4} loading={statsQuery.isLoading}>
-            {data ? (
-              <SkillOverview
-                overview={data.overview}
-                skills={observedStats}
-                activeFilter={filter}
-                onSelectFilter={selectFilter}
-                slowestSkillName={slowest((stat) => stat.p95Ms)}
-                slowestP50SkillName={slowest((stat) => stat.p50Ms)}
-              />
-            ) : null}
-          </LabsCatalogueOverview>
-        ) : null}
+        {!canQueryStats ? null : data ? (
+          <SkillOverview
+            overview={data.overview}
+            skills={observedStats}
+            activeFilter={filter}
+            onSelectFilter={selectFilter}
+            slowestSkillName={slowest((stat) => stat.p95Ms)}
+            slowestP50SkillName={slowest((stat) => stat.p50Ms)}
+          />
+        ) : (
+          <SkillOverviewPlaceholder loading={statsQuery.isLoading} />
+        )}
         <section className="flex min-w-0 flex-col gap-3">
           <LabsCatalogueHeading
             title={t("labs.skill.skillList")}
